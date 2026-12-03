@@ -1,6 +1,6 @@
 # Winamp Classic Visualizer
 
-[Install with OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTManager/releases/latest)
+[Install with OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTManager-releases/releases/latest)
 
 ## Beta
 
@@ -21,4 +21,4 @@ A visual companion for listening, mixing, and performance. Winamp Classic Visual
 
 ## Use it in your DAW
 
-Install the VST3 with [OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTManager/releases/latest), or download the latest package from [GitHub Releases](https://github.com/alanmarcero/winamp-classic-visualizer-vst/releases/latest). It is available for VST3-compatible DAWs on macOS and Windows.
+Install the VST3 with [OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTManager-releases/releases/latest), or download the latest package from [GitHub Releases](https://github.com/alanmarcero/winamp-classic-visualizer-vst-releases/releases/latest). It is available for VST3-compatible DAWs on macOS and Windows.
