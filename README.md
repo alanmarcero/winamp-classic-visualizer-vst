@@ -27,9 +27,9 @@ Oscilloscope mode (Lines style):
 
 | Platform | CMake target | Prebuilt GitHub release |
 | --- | --- | --- |
-| Windows x64 | VST3 | `WinampClassicVisualizer-VST3-Windows.zip` |
-| macOS | VST3 | Build from source |
-| Linux | VST3 | Build from source |
+| Windows x64 | VST3, Standalone | `WinampClassicVisualizer-VST3-Windows.zip` |
+| macOS | VST3, Standalone | Build from source |
+| Linux | VST3, Standalone | Build from source |
 
 All plugins in this suite are in beta. macOS and Linux release builds are not kept up to date yet, so the Windows x64 build is the current prebuilt download. Features and UI layouts can change between releases.
 

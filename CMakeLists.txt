@@ -31,7 +31,7 @@ if(WCV_BUILD_PLUGIN)
         PRODUCT_NAME "Winamp Classic Visualizer"
         PLUGIN_MANUFACTURER_CODE Amrc
         PLUGIN_CODE Wcvz
-        FORMATS VST3
+        FORMATS VST3 Standalone
         VST3_CATEGORIES Fx Analyzer
         IS_SYNTH FALSE
         NEEDS_MIDI_INPUT FALSE
