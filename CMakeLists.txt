@@ -61,6 +61,14 @@ if(WCV_BUILD_PLUGIN)
             juce::juce_recommended_config_flags
             juce::juce_recommended_lto_flags
             juce::juce_recommended_warning_flags)
+    if(APPLE)
+        # The JUCE build steps leave the bundle signatures invalid. Sign each bundle again last.
+        foreach(format IN ITEMS VST3 Standalone)
+            add_custom_command(TARGET WinampClassicVisualizer_${format} POST_BUILD
+                COMMAND codesign --force --deep --sign - "$<TARGET_BUNDLE_DIR:WinampClassicVisualizer_${format}>"
+                VERBATIM)
+        endforeach()
+    endif()
 
     add_executable(wcv_capture tools/capture.cpp)
     target_include_directories(wcv_capture PRIVATE Source/Plugin Source/Core)
