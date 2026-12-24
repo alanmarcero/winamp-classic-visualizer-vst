@@ -73,6 +73,10 @@ void VisualizerProcessor::setStateInformation(const void* data, int sizeInBytes)
 
     const auto state = juce::ValueTree::fromXml(*xml);
     parameters.replaceState(state);
+    // replaceState skips a bool whose snapped value already matches, so a raw host value such as 0.6 stays.
+    for (auto* parameter : getParameters())
+        if (dynamic_cast<juce::AudioParameterBool*>(parameter) != nullptr && parameter->getValue() != std::round(parameter->getValue()))
+            parameter->setValue(std::round(parameter->getValue()));
     setViscolor(state.getProperty(kViscolorProperty).toString());
     const int scale = state.getProperty(kScaleProperty, editorScale.load());
     editorScale = std::clamp(scale, kMinScale, kMaxScale);
