@@ -13,7 +13,7 @@ Spectrum analyzer and oscilloscope modeled on Winamp's classic 76 x 16 main-wind
 - Spectrum analyzer sums L + R into a 512-sample Hann window (256-sample hop), runs a radix-2 FFT, and maps 75 semitone-spaced bands using Winamp's `fpow2` warp and 4-point Hermite interpolation.
 - Analyzer options match Winamp's classic preferences: Normal, Fire, or Line coloring, Thick or Thin bands, Show peaks toggle, and 5-step Analyzer falloff and Peaks falloff (Slowest to Fastest).
 - Oscilloscope reads the top byte of each 16-bit sample at 75 points across a 576-sample block with Dots, Lines, or Solid trace styles.
-- Four refresh rates synced to a 70 Hz tick clock: Full (70 fps), Half (35 fps, default), Quarter (18 fps), and Eighth (9 fps).
+- Four refresh rates that draw on every 1st, 2nd, 3rd, or 4th tick of a 70 Hz clock (70, 35, 23.3, and 17.5 fps). The menu keeps Winamp's labels: Full (70 fps), Half (35 fps, default), Quarter (18 fps), and Eighth (9 fps).
 - Load any classic Winamp skin's `viscolor.txt` palette or restore default colors, and scale the 76 x 16 pixel buffer by integer zoom from 1x to 10x (default 3x).
 - Display mode, coloring, oscilloscope style, band width, peaks, falloff speeds, and refresh rate are host-automatable parameters; custom `viscolor.txt` palettes and zoom scale save with the DAW project.
 
