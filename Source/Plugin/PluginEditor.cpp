@@ -31,14 +31,18 @@ VisualizerEditor::VisualizerEditor(VisualizerProcessor& owner)
     , processor_(owner)
 {
     processor_.editorOpened();
+    setTooltip("Classic 76x16 spectrum and oscilloscope visualizer. Click to cycle mode (Spectrum, Oscilloscope, Off); right-click for options, viscolor.txt themes, and 1x-10x pixel scale.");
     settingsButton_.setButtonText("Visualizer Options & Themes");
-    settingsButton_.onClick = [this] { showOptionsMenu(); };
+    settingsButton_.setTitle("Visualizer Options and Themes");
+    settingsButton_.setTooltip("Open visualizer mode, analyzer and oscilloscope options, viscolor.txt palette loader, and 1x-10x scale menu.");
+    settingsButton_.onClick = [this] { showOptionsMenu(&settingsButton_); };
     addAndMakeVisible(settingsButton_);
 
     versionLabel_.setText("v" JucePlugin_VersionString, juce::dontSendNotification);
     versionLabel_.setJustificationType(juce::Justification::centred);
     versionLabel_.setColour(juce::Label::textColourId, juce::Colours::lightgrey);
     versionLabel_.setFont(juce::FontOptions(11.0f));
+    versionLabel_.setInterceptsMouseClicks(false, false);
     addAndMakeVisible(versionLabel_);
     setScale(owner.editorScale);
     renderImage();
@@ -47,6 +51,7 @@ VisualizerEditor::VisualizerEditor(VisualizerProcessor& owner)
 
 VisualizerEditor::~VisualizerEditor()
 {
+    stopTimer();
     processor_.editorClosed();
 }
 
@@ -60,16 +65,25 @@ void VisualizerEditor::paint(juce::Graphics& g)
 void VisualizerEditor::resized()
 {
     auto bottomBar = getLocalBounds().removeFromBottom(kButtonHeight);
-    versionLabel_.setBounds(bottomBar.removeFromRight(60));
+    const bool showVersion = bottomBar.getWidth() >= 120;
+    versionLabel_.setVisible(showVersion);
+    versionLabel_.setBounds(showVersion ? bottomBar.removeFromRight(bottomBar.getWidth() < 200 ? 48 : 60)
+                                        : juce::Rectangle<int> {});
     settingsButton_.setBounds(bottomBar);
+    settingsButton_.setButtonText(bottomBar.getWidth() < 140 ? "Options"
+                                : bottomBar.getWidth() < 210 ? "Options & Themes"
+                                                             : "Visualizer Options & Themes");
 }
 
 void VisualizerEditor::mouseDown(const juce::MouseEvent& event)
 {
-    if (event.mods.isPopupMenu()) {
+    if (event.mods.isPopupMenu() || event.mods.isAltDown()) {
         showOptionsMenu();
         return;
     }
+    const int canvasHeight = wcv::kVisHeight * std::max(1, processor_.editorScale.load());
+    if (event.position.y >= static_cast<float>(canvasHeight))
+        return;
     const int current = static_cast<int>(params::readSettings(processor_.parameters).mode);
     setParameterIndex(params::kMode, (current + 1) % kModeCount);
 }
@@ -99,7 +113,7 @@ void VisualizerEditor::renderImage()
 }
 
 // Mirrors the vis section of Winamp's main-window right-click menu.
-void VisualizerEditor::showOptionsMenu()
+void VisualizerEditor::showOptionsMenu(juce::Component* targetButton)
 {
     const auto settings = params::readSettings(processor_.parameters);
     const juce::Component::SafePointer<VisualizerEditor> safe(this);
@@ -144,7 +158,10 @@ void VisualizerEditor::showOptionsMenu()
     });
     menu.addSubMenu("Size", size);
 
-    menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this).withMousePosition());
+    const auto options = targetButton != nullptr
+        ? juce::PopupMenu::Options().withTargetComponent(targetButton)
+        : juce::PopupMenu::Options().withTargetComponent(this).withMousePosition();
+    menu.showMenuAsync(options);
 }
 
 void VisualizerEditor::addChoiceMenu(juce::PopupMenu& menu, const char* parameterId, const juce::String& title)
@@ -188,6 +205,7 @@ void VisualizerEditor::chooseViscolor()
 
 void VisualizerEditor::setScale(int scale)
 {
-    processor_.editorScale = scale;
-    setSize(wcv::kVisWidth * scale, wcv::kVisHeight * scale + kButtonHeight);
+    const int clamped = std::clamp(scale, VisualizerProcessor::kMinScale, VisualizerProcessor::kMaxScale);
+    processor_.editorScale = clamped;
+    setSize(wcv::kVisWidth * clamped, wcv::kVisHeight * clamped + kButtonHeight);
 }
